@@ -1,0 +1,10 @@
+Metric,Value,Unit
+Python maximum pressure,13.1233838376417,bar
+MATLAB maximum pressure,13.1233838375401,bar
+Python minimum pressure,-11.8061012253634,bar
+MATLAB minimum pressure,-11.8061012248135,bar
+RMSE,1.55591552931035e-10,bar
+MAE,1.23268330509867e-10,bar
+Bias,9.90350942981261e-11,bar
+Maximum absolute error,7.0562755638548e-10,bar
+Correlation,1,dimensionless
