@@ -1,0 +1,16 @@
+
+parameter,value,unit
+rho,998.97,kg/m3
+mu,0.000938,Pa.s
+bulk_modulus,2.21e9,Pa
+pipe1_diameter,0.020,m
+pipe1_length,49.3,m
+pipe1_wave_speed,1223,m/s
+pipe2_diameter,0.016,m
+pipe2_length,58.9,m
+pipe2_wave_speed,1254,m/s
+roughness,0.000002,m
+initial_flow,530.1,L/h
+initial_head,119.0,m
+time_step,0.0001957,s
+simulation_time,15,s
