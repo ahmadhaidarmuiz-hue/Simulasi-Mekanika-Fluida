@@ -2,7 +2,10 @@
 
 ## Informasi Proyek
 
-**Judul:** Pemodelan dan Analisis Water Hammer Menggunakan Metode Karakteristik (MOC).
+**Judul:** Pemodelan dan AnalisisWater Hammer pada Sistem Dua Pipa
+Berdiameter Berbeda Menggunakan Metode Karakteristik (MOC):
+Pengaruh Debit Awal,Waktu Penutupan Katup, dan Model Gesekan
+terhadap Respons Tekanan Transien
 
 **Penulis:**
 - Ahmad Haidar Muiz (2042261102)
