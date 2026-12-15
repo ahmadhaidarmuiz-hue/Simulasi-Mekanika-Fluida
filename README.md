@@ -1,5 +1,21 @@
 # Pemodelan dan Analisis Water Hammer Menggunakan Metode Karakteristik (MOC)
 
+## Informasi Proyek
+
+**Judul:** Pemodelan dan Analisis Water Hammer Menggunakan Metode Karakteristik (MOC).
+
+**Penulis:**
+- Ahmad Haidar Muiz (2042261102)
+- Devi Putra Setiawan (2042261107)
+
+**Program Studi:** Teknologi Rekayasa Instrumentasi  
+**Departemen:** Departemen TeknIK Instrumentasi  
+**Fakultas:** Fakultas Vokasi  
+**Institusi:** Institut Teknologi Sepuluh Nopember (ITS)  
+**Lokasi:** Surabaya, Indonesia
+
+---
+
 ## 1. Gambaran Umum Proyek
 
 Proyek ini membahas pemodelan dan analisis numerik fenomena *water hammer* pada sistem dua pipa yang terhubung secara seri dengan diameter berbeda.
@@ -104,6 +120,28 @@ Simulasi-Dinamika-Fluida/
 └── README.md
 ```
 
+### Keterangan Direktori dan File
+
+| Direktori/File | Fungsi |
+|---|---|
+| `Python/` | Menyimpan program simulasi numerik menggunakan Python. |
+| `Python/main.py` | Program utama untuk menjalankan simulasi *water hammer*. |
+| `Python/config.py` | Mengatur parameter dan konfigurasi simulasi. |
+| `Python/requirements.txt` | Daftar pustaka Python yang diperlukan. |
+| `Python/run_numerical_experiments.py` | Menjalankan eksperimen numerik dan variasi parameter. |
+| `Python/src/` | Menyimpan modul pemodelan dan penyelesaian numerik. |
+| `geometry.py` | Mendefinisikan geometri sistem pipa. |
+| `fluid_properties.py` | Mengatur sifat fisik fluida. |
+| `initial_conditions.py` | Menentukan kondisi awal simulasi. |
+| `boundary_conditions.py` | Mengatur kondisi batas sistem. |
+| `friction_models.py` | Mengimplementasikan model gesekan. |
+| `moc_solver.py` | Menyelesaikan persamaan menggunakan Metode Karakteristik. |
+| `MATLAB/` | Menyimpan program simulasi dan validasi menggunakan MATLAB. |
+| `data/` | Menyimpan data eksperimen dan parameter sistem. |
+| `results/` | Menyimpan hasil simulasi dan data validasi. |
+| `figures/` | Menyimpan grafik dan visualisasi hasil penelitian. |
+| `paper/` | Menyimpan dokumen penelitian dan referensi dalam format LaTeX serta PDF. |
+
 ## 6. Instalasi dan Menjalankan Program Python
 
 ### 6.1 Persyaratan
@@ -174,6 +212,15 @@ Data eksperimen referensi diperoleh melalui proses digitalisasi kurva dari publi
 
 Folder `figures/` memuat gambar instalasi eksperimen, visualisasi model gesekan, variasi parameter simulasi, serta perbandingan hasil komputasi Python dan MATLAB.
 
+Daftar visualisasi yang disediakan meliputi:
+
+1. **Figure 1 – Experimental Setup:** Visualisasi konfigurasi eksperimen sistem dua pipa.
+2. **Figure 2 – Vardy–Brown:** Hasil simulasi menggunakan model gesekan Vardy–Brown.
+3. **Figure 3 – Friction Model Comparison:** Perbandingan model gesekan *quasi-steady* dan *unsteady*.
+4. **Figure 4 – Initial Flow Variation:** Pengaruh variasi debit awal terhadap respons tekanan transien.
+5. **Figure 5 – Valve Closing Time Variation:** Pengaruh waktu penutupan katup terhadap perubahan tekanan.
+6. **Figure 6 – Python-MATLAB Verification:** Perbandingan hasil komputasi Python dan MATLAB.
+
 ## 10. Referensi Ilmiah
 
 Penelitian ini menggunakan tiga publikasi ilmiah sebagai landasan teori, pengembangan model numerik, dan pembanding hasil simulasi.
@@ -200,17 +247,40 @@ Kubrak, M., Kodura, A., Malesińska, A., & Urbanowicz, K. (2022). Water Hammer i
 
 DOI: https://doi.org/10.3390/w14193107
 
-**Kontribusi terhadap penelitian:** Menjadi referensi pembanding mengenai fenomena water hammer pada sistem pipa yang terhubung seri, pengaruh perbedaan material pipa, serta karakteristik peredaman tekanan transien.
+**Kontribusi terhadap penelitian:** Menjadi referensi pembanding mengenai fenomena *water hammer* pada sistem pipa yang terhubung seri, pengaruh perbedaan material pipa, serta karakteristik peredaman tekanan transien.
 
 Ketiga publikasi tersebut digunakan untuk mendukung dasar teori, pemilihan model gesekan, pengembangan simulasi numerik, dan interpretasi hasil penelitian.
 
 ## 11. Dokumen Penelitian
 
-Dokumen lengkap penelitian tersedia pada folder `paper/`, yang mencakup kode sumber LaTeX, daftar pustaka, dan dokumen PDF hasil kompilasi.
+Dokumen lengkap penelitian tersedia pada folder `paper/`, yang mencakup:
+
+| Nama File | Keterangan |
+|---|---|
+| `main.tex` | File sumber LaTeX untuk penulisan penelitian. |
+| `reference.bib` | File referensi bibliografi penelitian. |
+| `paper_final.pdf` | Dokumen akhir penelitian dalam format PDF. |
+
+Dokumen penelitian mencakup landasan teori, formulasi matematis, pengembangan metode numerik, implementasi simulasi, hasil dan pembahasan, serta verifikasi dan validasi.
 
 ---
+
+## Informasi Penelitian
 
 **Topik:** Pemodelan dan Analisis Water Hammer  
 **Metode Numerik:** Metode Karakteristik (MOC)  
 **Bahasa Pemrograman:** Python dan MATLAB  
-**Model Gesekan:** Quasi-Steady dan Vardy–Brown
+**Model Gesekan:** Quasi-Steady dan Vardy–Brown  
+
+**Penulis 1:** Ahmad Haidar Muiz (2042261102)  
+**Penulis 2:** Devi Putra Setiawan (2042261107)  
+
+**Program Studi:** Teknologi Rekayasa Instrumentasi  
+**Departemen:** Departemen Teknologi Instrumentasi  
+**Fakultas:** Fakultas Vokasi  
+**Institusi:** Institut Teknologi Sepuluh Nopember (ITS)  
+**Lokasi:** Surabaya, Indonesia
+
+---
+
+**Catatan:** Proyek ini mengacu pada studi eksperimental Lewandowski dan Adamkowski (2024). Data eksperimen referensi diperoleh melalui proses digitalisasi kurva dari publikasi ilmiah. Ketidakpastian digitalisasi perlu dipertimbangkan dalam interpretasi hasil perbandingan antara simulasi numerik dan data eksperimen.
