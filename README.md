@@ -174,11 +174,35 @@ Data eksperimen referensi diperoleh melalui proses digitalisasi kurva dari publi
 
 Folder `figures/` memuat gambar instalasi eksperimen, visualisasi model gesekan, variasi parameter simulasi, serta perbandingan hasil komputasi Python dan MATLAB.
 
-## 10. Referensi Utama
+## 10. Referensi Ilmiah
+
+Penelitian ini menggunakan tiga publikasi ilmiah sebagai landasan teori, pengembangan model numerik, dan pembanding hasil simulasi.
+
+### 1. Lewandowski dan Adamkowski (2024)
 
 Lewandowski, M., & Adamkowski, A. (2024). Experimental Verification of 1D-Simulation Method of Water Hammer Induced in Two Series-Connected Pipes of Different Diameters: Determination of the Pressure Wave Speed. *Applied Sciences, 14*, 7173.
 
-https://doi.org/10.3390/app14167173
+DOI: https://doi.org/10.3390/app14167173
+
+**Kontribusi terhadap penelitian:** Menjadi referensi utama untuk konfigurasi sistem dua pipa dengan diameter berbeda, parameter fisik, serta data eksperimen yang digunakan sebagai acuan pemodelan dan validasi.
+
+### 2. Ghidaoui dan Mansour (2002)
+
+Ghidaoui, M. S., & Mansour, S. (2002). Efficient Treatment of the Vardy–Brown Unsteady Shear in Pipe Transients. *Journal of Hydraulic Engineering, 128*(1), 102–112.
+
+DOI: https://doi.org/10.1061/(ASCE)0733-9429(2002)128:1(102)
+
+**Kontribusi terhadap penelitian:** Menjadi landasan penerapan model gesekan transien Vardy–Brown dan pendekatan komputasinya dalam penyelesaian persamaan aliran transien menggunakan Metode Karakteristik.
+
+### 3. Kubrak et al. (2022)
+
+Kubrak, M., Kodura, A., Malesińska, A., & Urbanowicz, K. (2022). Water Hammer in Steel–Plastic Pipes Connected in Series. *Water, 14*(19), 3107.
+
+DOI: https://doi.org/10.3390/w14193107
+
+**Kontribusi terhadap penelitian:** Menjadi referensi pembanding mengenai fenomena water hammer pada sistem pipa yang terhubung seri, pengaruh perbedaan material pipa, serta karakteristik peredaman tekanan transien.
+
+Ketiga publikasi tersebut digunakan untuk mendukung dasar teori, pemilihan model gesekan, pengembangan simulasi numerik, dan interpretasi hasil penelitian.
 
 ## 11. Dokumen Penelitian
 
