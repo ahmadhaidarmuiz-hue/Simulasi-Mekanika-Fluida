@@ -1,2 +1,192 @@
-# Simulasi-Mekanika-Fluida
-Numerical Modeling and Analysis of Water Hammer in Two Series-Connected Pipes with Different Diameters Using the Method of Characteristics (MOC).
+# Pemodelan dan Analisis Water Hammer Menggunakan Metode Karakteristik (MOC)
+
+## 1. Gambaran Umum Proyek
+
+Proyek ini membahas pemodelan dan analisis numerik fenomena *water hammer* pada sistem dua pipa yang terhubung secara seri dengan diameter berbeda.
+
+Simulasi dikembangkan menggunakan **Metode Karakteristik (Method of Characteristics/MOC)** untuk menganalisis respons tekanan transien akibat penutupan katup. Implementasi numerik menggunakan Python dan MATLAB untuk melakukan simulasi, menganalisis model gesekan, serta memverifikasi hasil perhitungan.
+
+Penelitian ini mengacu pada studi eksperimental Lewandowski dan Adamkowski (2024).
+
+## 2. Tujuan Penelitian
+
+Tujuan utama proyek ini adalah:
+
+1. Mengembangkan model numerik fenomena *water hammer* pada sistem dua pipa dengan diameter berbeda.
+2. Menganalisis respons tekanan transien menggunakan Metode Karakteristik.
+3. Membandingkan model gesekan *quasi-steady* dan *unsteady*.
+4. Menganalisis pengaruh debit awal dan waktu penutupan katup terhadap perubahan tekanan.
+5. Memverifikasi kesesuaian hasil simulasi Python dan MATLAB.
+6. Membandingkan hasil simulasi numerik dengan data referensi eksperimen.
+
+## 3. Sistem Fisik dan Parameter
+
+Sistem yang dimodelkan terdiri atas dua pipa yang terhubung secara seri.
+
+| Parameter | Pipa 1 | Pipa 2 |
+|---|---:|---:|
+| Diameter dalam | 20 mm | 16 mm |
+| Panjang pipa | 49,3 m | 58,9 m |
+| Kecepatan gelombang referensi | 1223 m/s | 1254 m/s |
+
+Parameter tambahan sistem:
+
+| Parameter | Nilai |
+|---|---:|
+| Tinggi tekan awal | 119 m |
+| Debit awal | 530,1 L/jam |
+| Temperatur air | 23 °C |
+| Massa jenis air | 998,97 kg/m³ |
+| Viskositas dinamis | 0,938 × 10⁻³ Pa·s |
+| Kekasaran pipa | 2 × 10⁻⁶ m |
+
+## 4. Metode Numerik
+
+Simulasi numerik menggunakan Metode Karakteristik (MOC), yaitu metode yang mengubah persamaan pengatur aliran transien menjadi persamaan sepanjang garis karakteristik.
+
+Penelitian ini menggunakan dua model gesekan:
+
+- **Gesekan Quasi-Steady:** menggunakan formulasi Darcy–Weisbach.
+- **Gesekan Unsteady:** menggunakan model Vardy–Brown.
+
+Kedua model diimplementasikan menggunakan Python dan MATLAB untuk mendukung analisis serta perbandingan hasil komputasi.
+
+## 5. Struktur Repository
+
+```text
+Simulasi-Dinamika-Fluida/
+│
+├── Python/
+│   ├── main.py
+│   ├── config.py
+│   ├── requirements.txt
+│   ├── run_numerical_experiments.py
+│   └── src/
+│       ├── __init__.py
+│       ├── geometry.py
+│       ├── fluid_properties.py
+│       ├── initial_conditions.py
+│       ├── boundary_conditions.py
+│       ├── friction_models.py
+│       └── moc_solver.py
+│
+├── MATLAB/
+│   ├── main_water_hammer.m
+│   ├── main_water_hammer_vardy_brown.m
+│   ├── friction_vardy_brown.m
+│   ├── validate_python_matlab.m
+│   └── grafik_validasi_vardy_brown.m
+│
+├── data/
+│   ├── experimental_data.csv
+│   └── parameters.csv
+│
+├── results/
+│   ├── matlab_vardy_brown_results.csv
+│   ├── pressure_history_quasi_steady.csv
+│   ├── pressure_history_vardy_brown.csv
+│   ├── python_matlab_comparison.csv
+│   └── validation_metrics.csv
+│
+├── figures/
+│   ├── Figure_1_Experimental_Setup.png
+│   ├── Figure_2_Vardy_Brown.png
+│   ├── Figure_3_Friction_Model_Comparison.png
+│   ├── Figure_4_Initial_Flow_Variation.png
+│   ├── Figure_5_Valve_Closing_Time_Variation.png
+│   └── Figure_6_Python_MATLAB_Verification.png
+│
+├── paper/
+│   ├── main.tex
+│   ├── reference.bib
+│   └── paper_final.pdf
+│
+└── README.md
+```
+
+## 6. Instalasi dan Menjalankan Program Python
+
+### 6.1 Persyaratan
+
+Pastikan Python dan pip sudah terpasang pada komputer.
+
+Instal seluruh pustaka yang dibutuhkan melalui terminal:
+
+```bash
+py -m pip install -r requirements.txt
+```
+
+### 6.2 Menjalankan Simulasi
+
+Buka terminal pada direktori `Python`, kemudian jalankan:
+
+```bash
+py main.py
+```
+
+### 6.3 Memilih Model Gesekan
+
+Model gesekan dapat diatur melalui file `config.py`.
+
+Untuk model *quasi-steady*:
+
+```python
+FRICTION_MODEL = "quasi_steady"
+```
+
+Untuk model Vardy–Brown:
+
+```python
+FRICTION_MODEL = "vardy_brown"
+```
+
+Program akan menyimpan hasil simulasi dalam format CSV sesuai direktori keluaran yang telah ditentukan pada konfigurasi.
+
+## 7. Implementasi MATLAB
+
+Folder `MATLAB` berisi kode simulasi numerik dan proses verifikasi.
+
+File utama yang tersedia meliputi:
+
+- `main_water_hammer.m`
+- `main_water_hammer_vardy_brown.m`
+- `friction_vardy_brown.m`
+- `validate_python_matlab.m`
+- `grafik_validasi_vardy_brown.m`
+
+Kode tersebut digunakan untuk menjalankan simulasi, menerapkan model gesekan, serta membandingkan hasil perhitungan MATLAB dengan Python.
+
+## 8. Verifikasi dan Validasi
+
+Proyek ini mencakup verifikasi hasil komputasi antara Python dan MATLAB serta perbandingan hasil numerik terhadap data referensi eksperimen.
+
+Parameter evaluasi yang digunakan meliputi:
+
+- *Root Mean Square Error* (RMSE).
+- *Mean Absolute Error* (MAE).
+- Bias.
+- Galat absolut maksimum.
+- Koefisien korelasi Pearson.
+
+Data eksperimen referensi diperoleh melalui proses digitalisasi kurva dari publikasi ilmiah. Oleh karena itu, ketidakpastian digitalisasi perlu dipertimbangkan dalam interpretasi hasil validasi.
+
+## 9. Grafik dan Visualisasi
+
+Folder `figures/` memuat gambar instalasi eksperimen, visualisasi model gesekan, variasi parameter simulasi, serta perbandingan hasil komputasi Python dan MATLAB.
+
+## 10. Referensi Utama
+
+Lewandowski, M., & Adamkowski, A. (2024). Experimental Verification of 1D-Simulation Method of Water Hammer Induced in Two Series-Connected Pipes of Different Diameters: Determination of the Pressure Wave Speed. *Applied Sciences, 14*, 7173.
+
+https://doi.org/10.3390/app14167173
+
+## 11. Dokumen Penelitian
+
+Dokumen lengkap penelitian tersedia pada folder `paper/`, yang mencakup kode sumber LaTeX, daftar pustaka, dan dokumen PDF hasil kompilasi.
+
+---
+
+**Topik:** Pemodelan dan Analisis Water Hammer  
+**Metode Numerik:** Metode Karakteristik (MOC)  
+**Bahasa Pemrograman:** Python dan MATLAB  
+**Model Gesekan:** Quasi-Steady dan Vardy–Brown
