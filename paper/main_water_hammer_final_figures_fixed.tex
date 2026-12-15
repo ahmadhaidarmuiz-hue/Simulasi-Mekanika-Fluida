@@ -1,0 +1,860 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================
+% 1. PAKET DAN FONT (KOMPATIBEL DENGAN PDFLATEX)
+% =====================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[indonesian]{babel}
+
+\usepackage[
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=2.5cm
+]{geometry}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% =====================================================
+% 2. PENGATURAN TIPOGRAFI DAN HALAMAN
+% =====================================================
+
+\setstretch{1.15}
+
+\setlength{\parindent}{0.7cm}
+\setlength{\parskip}{2pt}
+
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\setlength{\textfloatsep}{14pt}
+\setlength{\intextsep}{12pt}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% =====================================================
+% 3. FORMAT JUDUL BAGIAN
+% =====================================================
+
+\titleformat{\section}
+{\normalfont\bfseries\fontsize{12}{14}\selectfont}
+{\thesection}{0.7em}{}
+
+\titleformat{\subsection}
+{\normalfont\bfseries\fontsize{11}{13}\selectfont}
+{\thesubsection}{0.7em}{}
+
+\titleformat{\subsubsection}
+{\normalfont\bfseries\itshape\fontsize{11}{13}\selectfont}
+{\thesubsubsection}{0.7em}{}
+
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+% =====================================================
+% 4. FORMAT CAPTION DAN TABEL
+% =====================================================
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering,
+    singlelinecheck=true
+}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+\sisetup{
+    output-decimal-marker={,},
+    per-mode=symbol
+}
+
+% =====================================================
+% 5. HEADER DAN NOMOR HALAMAN
+% =====================================================
+
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Simulasi Water Hammer pada Dua Pipa Berdiameter Berbeda}
+\fancyhead[R]{\footnotesize Metode Karakteristik dan Model Gesekan}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% Halaman pertama menggunakan header yang sama
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[L]{\footnotesize Simulasi Water Hammer pada Dua Pipa Berdiameter Berbeda}
+    \fancyhead[R]{\footnotesize Metode Karakteristik dan Model Gesekan}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% =====================================================
+% 6. PERINTAH GAMBAR
+% Tetap dapat dikompilasi jika gambar belum tersedia
+% =====================================================
+
+\newcommand{\paperfigure}[4]{
+\begin{figure}[H]
+    \centering
+    % Periksa lokasi dan ekstensi file secara eksplisit.
+    \IfFileExists{figures/#1.png}{
+        \includegraphics[width=#2\linewidth]{figures/#1.png}
+    }{
+        \fbox{
+            \parbox[c][3.5cm][c]{0.85\linewidth}{
+                \centering
+                \textbf{Gambar #3}\\[5pt]
+                Berkas gambar belum tersedia.\\
+                \texttt{figures/#1.png}
+            }
+        }
+    }
+    \caption{#4}
+    \label{fig:#3}
+\end{figure}
+}
+
+% =====================================================
+% 7. IDENTITAS PENULIS DAN JUDUL
+% =====================================================
+
+\title{
+    \vspace{-0.55cm}
+    {\normalfont\bfseries\fontsize{15}{18}\selectfont
+    Pemodelan dan Analisis Water Hammer pada Sistem
+    Dua Pipa Berdiameter Berbeda Menggunakan
+    Metode Karakteristik (MOC): Pengaruh Debit Awal,
+    Waktu Penutupan Katup, dan Model Gesekan
+    terhadap Respons Tekanan Transien}
+}
+
+\author{
+    {\normalfont\fontsize{10}{12}\selectfont
+    Ahmad Haidar Muiz (2024261102)
+    \qquad
+    Devi Putra Setiawan (2024261107)
+    }\\[6pt]
+    {\normalfont\fontsize{9}{11}\selectfont
+    Departemen Teknologi Instrumentasi\\
+    Fakultas Vokasi\\
+    Institut Teknologi Sepuluh Nopember (ITS), Surabaya
+    }
+}
+
+\date{{\normalfont\fontsize{9}{11}\selectfont 15 Desember 2026}}
+
+% =====================================================
+% MULAI DOKUMEN
+% =====================================================
+
+\begin{document}
+
+\maketitle
+
+% =====================================================
+% RINGKASAN
+% =====================================================
+
+\begin{center}
+    {\bfseries\fontsize{11}{13}\selectfont Ringkasan}
+\end{center}
+
+Fenomena water hammer merupakan perubahan tekanan
+transien yang terjadi akibat perubahan kecepatan aliran
+fluida secara cepat dalam sistem perpipaan. Penelitian
+ini membahas pemodelan numerik water hammer pada dua
+pipa yang terhubung secara seri dengan diameter berbeda
+menggunakan Metode Karakteristik (Method of
+Characteristics atau MOC). Model dikembangkan
+berdasarkan persamaan kontinuitas dan momentum satu
+dimensi dengan mempertimbangkan kecepatan rambat
+gelombang tekanan serta rugi-rugi gesekan aliran.
+
+Dua pendekatan gesekan dianalisis, yaitu model
+Quasi-Steady Darcy--Weisbach dan model gesekan tak
+tunak Vardy--Brown. Simulasi numerik diimplementasikan
+menggunakan Python dan MATLAB untuk mengevaluasi
+respons tekanan transien dan memeriksa konsistensi
+hasil komputasi. Analisis dilakukan melalui variasi
+debit awal, waktu penutupan katup, serta perbandingan
+model gesekan. Hasil simulasi menunjukkan bahwa
+perubahan parameter operasi memengaruhi amplitudo
+tekanan transien. Verifikasi silang Python dan MATLAB
+digunakan untuk mengevaluasi konsistensi implementasi
+numerik. Validasi terhadap kondisi eksperimen dibahas
+secara terpisah untuk menilai keterbatasan model.
+
+\vspace{0.2cm}
+
+\noindent
+\textbf{Kata kunci:}
+water hammer, Metode Karakteristik, tekanan transien,
+Vardy--Brown, Darcy--Weisbach, simulasi numerik.
+
+% =====================================================
+% 1. PENDAHULUAN
+% =====================================================
+
+\section{Pendahuluan}
+
+Water hammer merupakan fenomena transien hidraulik
+yang ditandai oleh perubahan tekanan akibat perubahan
+kecepatan aliran fluida dalam sistem perpipaan.
+Fenomena ini dapat terjadi ketika katup ditutup secara
+cepat, pompa berhenti beroperasi, atau kondisi batas
+aliran mengalami perubahan secara mendadak. Perubahan
+tersebut menghasilkan gelombang tekanan yang merambat
+sepanjang pipa dan dapat memengaruhi kestabilan sistem
+perpipaan.
+
+Pada sistem perpipaan yang terdiri atas beberapa
+segmen dengan diameter berbeda, karakteristik
+perambatan gelombang tekanan menjadi lebih kompleks.
+Perbedaan luas penampang menyebabkan perubahan
+kecepatan rata-rata aliran, sedangkan karakteristik
+material dan geometri pipa memengaruhi kecepatan
+rambat gelombang tekanan. Kondisi ini penting dalam
+analisis sistem perpipaan industri
+\cite{lewandowski2024,kubrak2022}.
+
+Penelitian Lewandowski dan Adamkowski membahas
+verifikasi eksperimental simulasi water hammer pada
+dua pipa yang terhubung secara seri dengan diameter
+berbeda. Penelitian tersebut menjadi acuan dalam
+penentuan konfigurasi geometri dan parameter
+simulasi pada penelitian ini
+\cite{lewandowski2024}.
+
+Selain gesekan keadaan tunak, perubahan kecepatan
+aliran juga menghasilkan komponen gesekan tak tunak.
+Ghidaoui dan Mansour membahas pendekatan perhitungan
+gesekan tak tunak Vardy--Brown untuk aliran transien
+dalam pipa \cite{ghidaoui2002}. Pengaruh konfigurasi
+dan karakteristik material perpipaan terhadap respons
+water hammer juga dibahas oleh Kubrak dkk.
+\cite{kubrak2022}.
+
+Berdasarkan permasalahan tersebut, penelitian ini
+bertujuan memodelkan respons tekanan water hammer
+pada dua pipa berdiameter berbeda menggunakan Metode
+Karakteristik. Analisis difokuskan pada pengaruh
+debit awal, waktu penutupan katup, dan model gesekan
+terhadap karakteristik tekanan transien.
+
+% =====================================================
+% 2. MODEL FISIK DAN FORMULASI MATEMATIKA
+% =====================================================
+
+\section{Model Fisik dan Formulasi Matematika}
+
+\subsection{Konfigurasi Sistem Perpipaan}
+
+Sistem yang dikaji terdiri atas reservoir, dua segmen
+pipa yang terhubung secara seri, dan katup pada ujung
+hilir. Pipa pertama memiliki diameter lebih besar
+dibandingkan pipa kedua. Perbedaan geometri tersebut
+menyebabkan perbedaan luas penampang dan kecepatan
+rata-rata aliran pada setiap segmen.
+
+Konfigurasi eksperimen yang menjadi acuan penelitian
+ditunjukkan pada Gambar~\ref{fig:experimental_setup}.
+Sistem tersebut digunakan sebagai dasar penyusunan
+model fisik dan penentuan parameter simulasi
+\cite{lewandowski2024}.
+
+\paperfigure
+{figure1_experimental_setup}
+{0.95}
+{experimental_setup}
+{Instalasi eksperimen water hammer pada dua pipa
+yang terhubung seri dengan diameter berbeda.
+Diadaptasi dari Lewandowski dan Adamkowski
+\cite{lewandowski2024}.}
+
+\subsection{Parameter Geometri dan Kondisi Awal}
+
+Parameter geometri dan kondisi awal sistem mengacu
+pada konfigurasi eksperimen yang digunakan sebagai
+referensi utama penelitian.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter geometri dan kondisi awal sistem}
+\label{tab:parameters}
+\small
+\begin{tabular}{lcc}
+\toprule
+Parameter & Nilai & Satuan\\
+\midrule
+Panjang pipa 1 & 49,3 & m\\
+Diameter pipa 1 & 20 & mm\\
+Panjang pipa 2 & 58,9 & m\\
+Diameter pipa 2 & 16 & mm\\
+Tinggi tekan awal & 119 & m\\
+Debit awal & 530,1 & L/jam\\
+Massa jenis fluida & 998,97 & kg/m$^3$\\
+Viskositas dinamik & 0,938 & mPa\,s\\
+Kekasaran absolut & 2 & $\mu$m\\
+Kecepatan gelombang pipa 1 & 1223 & m/s\\
+Kecepatan gelombang pipa 2 & 1254 & m/s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Persamaan Kontinuitas}
+
+Berdasarkan prinsip kekekalan massa, persamaan
+kontinuitas untuk aliran transien satu dimensi
+dinyatakan sebagai
+
+\begin{equation}
+\frac{\partial H}{\partial t}
++
+\frac{a^2}{g}
+\frac{\partial V}{\partial x}
+=0.
+\label{eq:continuity}
+\end{equation}
+
+Persamaan tersebut menghubungkan perubahan tinggi
+tekan terhadap waktu dengan perubahan kecepatan
+aliran sepanjang pipa.
+
+\subsection{Persamaan Momentum}
+
+Persamaan momentum satu dimensi untuk aliran
+transien dapat dituliskan sebagai
+
+\begin{equation}
+\frac{\partial V}{\partial t}
++
+g\frac{\partial H}{\partial x}
++
+gJ=0.
+\label{eq:momentum}
+\end{equation}
+
+Komponen $J$ menyatakan rugi tinggi tekan akibat
+gesekan fluida dengan dinding pipa per satuan
+panjang.
+
+\subsection{Kecepatan Rambat Gelombang Tekanan}
+
+Kecepatan gelombang tekanan dipengaruhi oleh sifat
+kompresibilitas fluida dan elastisitas dinding pipa.
+Untuk pendekatan pipa berdinding tipis, persamaan
+kecepatan gelombang dapat dituliskan sebagai
+
+\begin{equation}
+a=
+\sqrt{
+\frac{K/\rho}
+{1+\dfrac{KD}{Ee}C}
+}.
+\label{eq:wavespeed}
+\end{equation}
+
+dengan $K$ merupakan modulus bulk fluida, $\rho$
+merupakan massa jenis fluida, $D$ merupakan diameter
+dalam pipa, $E$ merupakan modulus elastisitas material,
+$e$ merupakan ketebalan dinding pipa, dan $C$
+merupakan faktor koreksi kondisi pengekangan pipa.
+
+Dalam simulasi penelitian ini, kecepatan gelombang
+mengikuti parameter eksperimen acuan, yaitu
+1223 m/s untuk pipa pertama dan 1254 m/s untuk
+pipa kedua \cite{lewandowski2024}.
+
+\subsection{Bilangan Reynolds dan Faktor Gesekan}
+
+Bilangan Reynolds digunakan untuk mengidentifikasi
+karakteristik aliran:
+
+\begin{equation}
+Re=\frac{\rho |V|D}{\mu}.
+\label{eq:reynolds}
+\end{equation}
+
+Untuk aliran laminar, faktor gesekan Darcy dihitung
+menggunakan
+
+\begin{equation}
+f=\frac{64}{Re}.
+\label{eq:laminar}
+\end{equation}
+
+Untuk aliran turbulen, faktor gesekan dapat dihitung
+menggunakan persamaan Colebrook--White:
+
+\begin{equation}
+\frac{1}{\sqrt{f}}
+=
+-2\log_{10}
+\left(
+\frac{\varepsilon}{3.7D}
++
+\frac{2.51}{Re\sqrt{f}}
+\right).
+\label{eq:colebrook}
+\end{equation}
+
+\subsection{Model Gesekan Darcy--Weisbach}
+
+Rugi tinggi tekan akibat gesekan pada model
+Quasi-Steady dihitung menggunakan persamaan
+Darcy--Weisbach:
+
+\begin{equation}
+J_{\mathrm{qs}}
+=
+f\frac{V|V|}{2gD}.
+\label{eq:darcy}
+\end{equation}
+
+Model ini menghitung gesekan berdasarkan kondisi
+aliran sesaat tanpa memperhitungkan seluruh riwayat
+perubahan kecepatan aliran.
+
+\subsection{Model Gesekan Tak Tunak Vardy--Brown}
+
+Model Vardy--Brown memperhitungkan pengaruh riwayat
+perubahan kecepatan terhadap gesekan transien.
+Fungsi pembobotnya dinyatakan sebagai
+
+\begin{equation}
+W(\tau)
+=
+\frac{A^*\exp(-B^*\tau)}{\sqrt{\tau}}.
+\label{eq:weighting}
+\end{equation}
+
+Dengan
+
+\begin{equation}
+B^*=\frac{Re^\kappa}{12.86}
+\label{eq:bstar}
+\end{equation}
+
+dan
+
+\begin{equation}
+\kappa=
+\log_{10}(15.29Re^{-0.0567}).
+\label{eq:kappa}
+\end{equation}
+
+Komponen gesekan tak tunak dapat dituliskan
+menggunakan integral riwayat percepatan aliran:
+
+\begin{equation}
+J_{\mathrm{u}}
+=
+\frac{16\mu}{\rho gD^2}
+\int_0^t
+W(t-t^*)
+\frac{\partial V}{\partial t^*}
+\,dt^*.
+\label{eq:unsteady}
+\end{equation}
+
+Dengan demikian, total rugi tinggi tekan
+merupakan gabungan komponen gesekan keadaan
+tunak dan tak tunak:
+
+\begin{equation}
+J=J_{\mathrm{qs}}+J_{\mathrm{u}}.
+\label{eq:totalfriction}
+\end{equation}
+
+Pendekatan ini digunakan untuk mengevaluasi
+pengaruh memori gesekan terhadap respons tekanan
+transien \cite{ghidaoui2002}.
+
+\subsection{Persamaan Karakteristik}
+
+Persamaan kontinuitas dan momentum ditransformasikan
+menggunakan Metode Karakteristik. Garis karakteristik
+memenuhi hubungan
+
+\begin{equation}
+\frac{dx}{dt}=\pm a.
+\label{eq:characteristic}
+\end{equation}
+
+Untuk arah karakteristik positif:
+
+\begin{equation}
+C^+:
+\quad
+dH+\frac{a}{g}dV+aJ\,dt=0.
+\label{eq:cplus}
+\end{equation}
+
+Untuk arah karakteristik negatif:
+
+\begin{equation}
+C^-:
+\quad
+dH-\frac{a}{g}dV-aJ\,dt=0.
+\label{eq:cminus}
+\end{equation}
+
+Persamaan tersebut digunakan untuk menghitung
+tinggi tekan dan kecepatan aliran pada setiap
+titik grid ruang dan waktu.
+
+\subsection{Kondisi Sambungan Antarpipa}
+
+Pada sambungan dua pipa yang terhubung secara seri,
+kontinuitas debit dan tinggi tekan pada titik
+sambungan menjadi syarat utama.
+
+Kondisi kontinuitas debit dinyatakan sebagai
+
+\begin{equation}
+Q_1=Q_2.
+\label{eq:junction_flow}
+\end{equation}
+
+Untuk sambungan ideal tanpa kehilangan energi
+lokal, tinggi tekan pada sambungan memenuhi
+
+\begin{equation}
+H_1=H_2.
+\label{eq:junction_head}
+\end{equation}
+
+Kondisi ini digunakan sebagai dasar penyelesaian
+persamaan karakteristik pada titik pertemuan kedua
+segmen pipa.
+
+\subsection{Kondisi Batas Reservoir dan Katup}
+
+Pada batas reservoir, tinggi tekan dianggap tetap:
+
+\begin{equation}
+H(0,t)=H_0.
+\label{eq:reservoir}
+\end{equation}
+
+Pada batas katup, kecepatan aliran dipengaruhi
+oleh proses penutupan katup. Pendekatan penutupan
+linear dapat dinyatakan sebagai
+
+\begin{equation}
+V_v(t)=
+\begin{cases}
+V_{v,0}\left(1-\dfrac{t}{T_c}\right),
+&0\leq t<T_c,\\[6pt]
+0,&t\geq T_c.
+\end{cases}
+\label{eq:valve}
+\end{equation}
+
+dengan $T_c$ merupakan waktu penutupan katup.
+Hubungan ini merupakan pendekatan matematis
+penutupan linear yang digunakan dalam simulasi.
+
+% =====================================================
+% 3. METODE NUMERIK DAN IMPLEMENTASI KOMPUTASI
+% =====================================================
+
+\section{Metode Numerik dan Implementasi Komputasi}
+
+\subsection{Diskretisasi Ruang dan Waktu}
+
+Domain perpipaan dibagi menjadi sejumlah titik
+grid dengan interval ruang $\Delta x$ dan interval
+waktu $\Delta t$. Kondisi Courant digunakan untuk
+menyesuaikan grid numerik dengan perambatan
+gelombang fisik:
+
+\begin{equation}
+Co=\frac{a\Delta t}{\Delta x}=1.
+\label{eq:courant}
+\end{equation}
+
+Dengan demikian,
+
+\begin{equation}
+\Delta x=a\Delta t.
+\label{eq:discretization}
+\end{equation}
+
+Diskretisasi dilakukan pada kedua segmen pipa
+dengan mempertimbangkan panjang dan kecepatan
+gelombang masing-masing.
+
+\subsection{Implementasi Python dan MATLAB}
+
+Simulasi dikembangkan menggunakan Python dan
+MATLAB. Kedua implementasi menerapkan formulasi
+persamaan karakteristik, kondisi batas reservoir,
+sambungan antarpipa, kondisi penutupan katup,
+serta model gesekan yang sama.
+
+Python digunakan untuk menjalankan simulasi,
+variasi parameter, dan pengolahan data. MATLAB
+digunakan sebagai implementasi pembanding untuk
+memeriksa konsistensi hasil numerik.
+
+\subsection{Prosedur Simulasi}
+
+Tahapan pelaksanaan simulasi meliputi:
+
+\begin{enumerate}[leftmargin=1cm]
+    \item Menentukan parameter geometri dan sifat fluida.
+    \item Menghitung kondisi awal aliran pada kedua pipa.
+    \item Menentukan kecepatan rambat gelombang tekanan.
+    \item Menentukan diskretisasi ruang dan waktu.
+    \item Menyelesaikan persamaan karakteristik.
+    \item Menghitung rugi gesekan sesuai model yang dipilih.
+    \item Menerapkan kondisi batas reservoir dan katup.
+    \item Merekam perubahan tekanan terhadap waktu.
+    \item Membandingkan hasil implementasi Python dan MATLAB.
+\end{enumerate}
+
+\subsection{Verifikasi Numerik}
+
+Verifikasi dilakukan dengan membandingkan keluaran
+tekanan dari Python dan MATLAB pada kondisi
+parameter yang sama.
+
+Galat absolut dihitung menggunakan
+
+\begin{equation}
+E_i=
+\left|
+P_{\mathrm{Python},i}
+-
+P_{\mathrm{MATLAB},i}
+\right|.
+\label{eq:absolute_error}
+\end{equation}
+
+Nilai RMSE dihitung menggunakan
+
+\begin{equation}
+RMSE=
+\sqrt{
+\frac{1}{N}
+\sum_{i=1}^{N}
+\left(
+P_{\mathrm{Python},i}
+-
+P_{\mathrm{MATLAB},i}
+\right)^2
+}.
+\label{eq:rmse}
+\end{equation}
+
+Verifikasi ini digunakan untuk mengevaluasi
+konsistensi implementasi komputasi dan bukan
+sebagai pengganti validasi eksperimental.
+
+% =====================================================
+% 4. HASIL
+% =====================================================
+
+\section{Hasil}
+
+\subsection{Respons Tekanan Menggunakan Model Vardy--Brown}
+
+Respons tekanan transien dianalisis menggunakan
+model gesekan Vardy--Brown selama periode simulasi.
+Analisis mencakup amplitudo tekanan, pola osilasi,
+dan karakteristik peredaman gelombang tekanan.
+
+\paperfigure
+{Figure_2_Vardy_Brown}
+{0.95}
+{vardy_brown}
+{Respons tekanan water hammer menggunakan model
+Vardy--Brown.}
+
+\subsection{Perbandingan Model Gesekan}
+
+Perbandingan dilakukan antara model Quasi-Steady
+dan Vardy--Brown untuk mengevaluasi pengaruh
+representasi gesekan terhadap amplitudo dan
+peredaman tekanan transien.
+
+\paperfigure
+{Figure_3_Friction_Model_Comparison}
+{0.95}
+{friction_comparison}
+{Perbandingan respons tekanan menggunakan model
+gesekan Quasi-Steady dan Vardy--Brown.}
+
+\subsection{Pengaruh Debit Awal}
+
+Debit awal divariasikan menjadi $0.8Q_0$,
+$1.0Q_0$, dan $1.2Q_0$. Variasi tersebut digunakan
+untuk menganalisis hubungan antara debit awal
+dan amplitudo tekanan transien.
+
+\paperfigure
+{Figure_4_Initial_Flow_Variation}
+{0.95}
+{initial_flow}
+{Pengaruh debit awal terhadap respons tekanan
+water hammer.}
+
+\subsection{Pengaruh Waktu Penutupan Katup}
+
+Waktu penutupan katup divariasikan menjadi
+0,05 s, 0,10 s, dan 0,20 s. Analisis dilakukan
+untuk mengetahui pengaruh durasi penutupan
+terhadap perubahan amplitudo tekanan.
+
+\paperfigure
+{Figure_5_Valve_Closing_Time_Variation}
+{0.95}
+{closing_time}
+{Pengaruh waktu penutupan katup terhadap respons
+tekanan water hammer.}
+
+\subsection{Verifikasi Numerik Python dan MATLAB}
+
+Hasil simulasi Python dan MATLAB dibandingkan
+berdasarkan kurva tekanan terhadap waktu serta
+galat absolut pada setiap titik waktu.
+
+\paperfigure
+{Figure_6_Python_MATLAB_Verification}
+{0.95}
+{python_matlab}
+{Verifikasi numerik implementasi Python dan MATLAB:
+(a) perbandingan respons tekanan dan
+(b) galat numerik absolut.}
+
+Hasil perbandingan menunjukkan bahwa kedua
+implementasi menghasilkan respons tekanan yang
+hampir berhimpit. Kesamaan tersebut menunjukkan
+konsistensi numerik pada formulasi dan parameter
+yang digunakan. Akan tetapi, konsistensi
+implementasi tidak secara langsung membuktikan
+kesesuaian model terhadap eksperimen fisik.
+
+% =====================================================
+% 5. INTEGRASI DAN VISUALISASI INSTRUMEN
+% =====================================================
+
+\section{Integrasi dan Visualisasi Instrumen}
+
+\subsection{Konsep Sistem Pengukuran}
+
+Pengamatan fenomena water hammer dalam sistem
+perpipaan memerlukan instrumen yang mampu
+mendeteksi perubahan tekanan terhadap waktu.
+Secara umum, sistem pengukuran terdiri atas
+sensor tekanan, pengondisi sinyal, perangkat
+akuisisi data, dan perangkat komputasi.
+
+Pemilihan sensor perlu mempertimbangkan rentang
+tekanan, sensitivitas, respons dinamik, serta
+frekuensi pengambilan sampel. Parameter tersebut
+menentukan kemampuan sistem dalam merekam
+perubahan tekanan transien.
+
+\subsection{Akuisisi dan Pengolahan Data}
+
+Data pengukuran disusun berdasarkan waktu
+pengambilan sampel agar dapat dibandingkan
+dengan keluaran simulasi numerik. Pengolahan
+data mencakup pemeriksaan satuan, konsistensi
+waktu, pemeriksaan kualitas sinyal, dan
+visualisasi respons sistem.
+
+\subsection{Visualisasi Hasil Pengukuran}
+
+Visualisasi digunakan untuk menyajikan perubahan
+tekanan terhadap waktu. Parameter yang dapat
+dianalisis meliputi tekanan maksimum, tekanan
+minimum, periode osilasi, dan karakteristik
+peredaman.
+
+Hasil pengukuran aktual harus dibedakan dari
+hasil simulasi. Apabila pengujian sensor belum
+dilakukan, keluaran simulasi tidak dapat
+diklaim sebagai data pengukuran eksperimen.
+
+% =====================================================
+% 6. KESIMPULAN
+% =====================================================
+
+\section{Kesimpulan}
+
+Penelitian ini mengembangkan pemodelan numerik
+fenomena water hammer pada dua pipa yang
+terhubung secara seri dengan diameter berbeda
+menggunakan Metode Karakteristik. Model
+didasarkan pada persamaan kontinuitas dan
+momentum transien dengan mempertimbangkan
+kecepatan rambat gelombang tekanan serta
+rugi gesekan aliran.
+
+Perbandingan model Quasi-Steady dan Vardy--Brown
+digunakan untuk menganalisis pengaruh
+representasi gesekan terhadap respons tekanan.
+Variasi debit awal menunjukkan bahwa peningkatan
+debit menghasilkan perubahan tekanan transien
+yang lebih besar pada kondisi simulasi yang
+dikaji. Peningkatan waktu penutupan katup
+menghasilkan amplitudo tekanan yang lebih rendah
+pada variasi yang digunakan.
+
+Verifikasi silang Python dan MATLAB menunjukkan
+konsistensi implementasi numerik pada parameter
+yang sama. Namun, konsistensi tersebut tidak
+menggantikan validasi eksperimental. Evaluasi
+lebih lanjut menggunakan data pengukuran fisik
+diperlukan untuk menilai kemampuan model dalam
+merepresentasikan fenomena water hammer
+secara aktual.
+
+% =====================================================
+% 7. DAFTAR PUSTAKA
+% =====================================================
+
+% Judul daftar pustaka dibuat otomatis oleh BibTeX.
+% Jangan menambahkan \section{Daftar Pustaka}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+\end{document}
